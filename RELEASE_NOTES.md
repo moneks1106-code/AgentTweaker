@@ -1,72 +1,89 @@
-# AgentTweaker v1.1.0 — one-click install and update, overlays, maker apps, Optimizer queue
+# AgentTweaker v1.2.0 — devices off Core 0 and your game's cores, Gaming Power, Share my setup
 
-**AgentTweaker is a free Windows tool that shows how your PC is built and helps you tune it. Version 1.1.0 installs
-and updates itself with one click, and adds a page for overlays, a switch for maker apps that install themselves and
-an Optimizer mode that runs several tests one after another. It also fixes nine things, among them rows that said "not shown by Windows" and messages that kept
-asking for a restart that had already happened. As before, you see and confirm every change, and every change can be undone.**
+**AgentTweaker is a free Windows tool that shows how your PC is built and helps you tune it. Version 1.2.0 adds three
+guided steps on Home that record your own game and then move your devices off Core 0 and off the cores the game
+loads, a power plan for gaming that it brings along, and a report of your setup you can share. It also makes the
+Network page's driver settings work, which Windows refused in 1.1.0. As before, you see and confirm every change, and
+every change can be undone.**
 
-## New in 1.1.0
+## New in 1.2.0
 
-- **Install and update with one click.** Unpack the download and start `AgentTweaker.exe` from it. At the top of
-  the window, **Install…** puts AgentTweaker into `C:\Program Files`, or **Update…** replaces the version that is
-  there. It stops the helper for automatic CPU rules, copies and checks the files, starts the helper again and
-  restarts from the new place. Your rules, undo information and measurements are kept; if a step fails, the version
-  that was installed is put back. Nothing has to be copied by hand any more, also not for the next versions.
-- **Overlays** (new page, under Settings) — what can draw over your games or record them, and what is on right now.
-  Vulkan extras such as Steam's overlay and shader recording get **Turn off…**, through the off-switch each one brings
-  itself. Windows' game recording gets one switch for the whole PC. Running overlay programs are listed with the
-  place of their own switch; AgentTweaker does not change other programs' settings. A check that you start yourself
-  reads which files are loaded in a running program and names the overlay files it knows. The **PC check** on Home
-  says when something you switched off here is on again.
-- **USB Map: Maker apps that install themselves** — one switch that stops Windows from running the setup programs a
-  driver brings along. That is how the installer of a maker's app (Razer Synapse, for example) gets started when you
-  plug a device in. Your devices keep their drivers.
-- **Optimizer: Several in a row** — tick several settings or devices and review once. The tests then run one after
-  another by themselves, each starting from what the ones before it kept. Every test double-checks its best result,
-  so a queue keeps nothing a single test would not keep.
+- **Home: "Your cores and games" in three steps.** Step 1, **Keep the game off Core 0**, is optional: it saves a rule
+  that gives your game every core except Core 0 at every start. It is offered ticked from 12 game cores on, unticked
+  from 7, and not at all below that, where a game would miss the core. Step 2, **Record while gaming**: start a
+  match, click it, switch back to the game, and 1 to 2 minutes later you see how much the game loaded each core and
+  how much device work each core had. Step 3, **Move the devices…**, puts the plan into one change that you review
+  first and can undo on its own. Nothing moves until Windows restarts.
+- **The plan follows fixed rules, on top of your recording.** The recording says which cores are free: not Core 0,
+  where Windows does much of its own work, and not a core your game loaded heavily. No device that can be moved stays
+  on another core. A device with no core set (the Windows default) counts as one that has to move, because its work
+  can land on any core; on my PC nearly all of it landed on Core 0.
+- **Graphics card, mouse and network adapter get a core each.** The graphics card, the USB controller your mouse is
+  plugged into and the network adapter each get a free core to themselves, the quietest first. The other devices
+  (the other USB controllers, sound) share the free cores that are left. Storage controllers, PCIe root ports and
+  devices that are switched off are never moved.
+- **Processors with two kinds of cores.** On an Intel processor with performance and efficiency cores, every device
+  goes to a performance core; an efficiency core is used only when no performance core is free. On an AMD processor
+  with 3D V-Cache on one of its two core groups (7950X3D, 9950X3D), the mouse goes to the V-Cache cores, where games
+  run, and everything else to the other cores first. A free core that is close to the game's load is the last
+  choice, and the plan says so when it uses one.
+- **After the restart: "On the new cores:".** Home lists every moved device with its new core and how that is
+  known. For most devices Windows reports the core itself. For one it does not report (a sound controller with an
+  older line-based interrupt, typically), **Check with a 10-second trace** measures where its interrupts really
+  run. A device that had nothing to do during the trace is called that, not confirmed.
+- **Before and after.** Record again after the restart, and Home puts both recordings side by side: the game's load
+  and the device work on the core that had the most device work before, and on every new core. It says what the
+  counters show; whether the game feels smoother is for you to judge.
+- **Power: Gaming Power, a power plan that comes with AgentTweaker.** While it is not on your PC, the Power page
+  offers it with **Add and use…**, as one change you review. Undoing that change on Recovery puts your earlier plan
+  back in use and removes Gaming Power. The **PC check** on Home has a new row, **Power plan**, marked not proven:
+  it is my recommendation, not a measurement.
+- **Home: Share your setup.** **Share my setup** builds a preview of three things: a picture, a short text and a
+  data file with your processor, graphics card, memory, mainboard, Windows settings for games, the changes you made
+  and the findings of the PC check. Your Windows name, the PC name, serial numbers, device ids, network addresses
+  and file paths are taken out. Nothing is sent anywhere: **Save the 3 files…**, **Copy text** or **Copy picture**,
+  and you decide where it goes.
+- **Optimizer: every value a test measured.** The result's **Numbers** tab has a **Show** picker with every value
+  the measurements recorded, not only the one the test was judged on. Another value is shown as **Also measured:**
+  with a table and a chart, and with the warning that it was not double-checked and did not decide what was kept.
+- **Optimizer: it asks before it restarts a device while a game is open.** A test that restarts devices in place
+  (**Expert options**) looks for open games first and says **Close … first**: the game would freeze or lose its
+  connection, and be measured along with the test. The list of games it knows is not complete.
+- **Interrupts: Open the guided steps.** The page for one device at a time now points to Home's three steps for all
+  devices at once.
+
+## Changed
+
+- **Sound controllers are ordinary devices now.** Windows files the sound controller of a main board and of a
+  graphics card ("High Definition Audio Controller") under System devices, so AgentTweaker treated it as an unknown
+  system device and offered its core only with **Expert options**. It is now recognised by what it is. The Interrupts
+  page offers it like a graphics card or a USB controller, and Home's device plan moves it.
 
 ## Fixed
 
-- **Interrupts: "not shown by Windows" is gone.** A core you set that Windows does not report used to get that one
-  line, which read as if Windows could not find the device. The row now says what is known: **waiting for restart**,
-  **can't be confirmed** (an older line-based interrupt, which Windows never reports) or **not confirmed** (Windows
-  reports no core for it; **Measure** shows where it really runs).
-- **Interrupts and GPU Affinity: a core set by another tool waits for a restart too.** AgentTweaker used to know about
-  a pending restart only for its own changes. It now reads when the rule was written and compares that with the last
-  Windows start.
-- **After a restart, AgentTweaker checks the changes that waited for it as soon as it starts.** Until now that
-  happened only when you opened Recovery, so Home and the banner over every page still said a change "takes effect
-  only after a restart" right after you had restarted.
-- **Optimizer: a finished test no longer says "Waiting for restart" for good.** It stops saying so once Windows has
-  restarted. A test stopped with **Abort and restore…** while it waited for a restart now says that your settings
-  are back after that restart, where it used to say they were back already.
-- **Optimizer: after the restart the card says "Windows has restarted — press Resume to continue"**, where it used to
-  ask for the restart again, and the option's row says it is ready to be measured.
-- **Recovery: undoing a change brings the change before it back.** If you undid a change that had replaced an earlier
-  one (switch something off, on again, then undo that), the earlier setting was in place again, but no entry was
-  listed as active. It is **Active** again now, also for changes made with 1.0.0, and the PC check keeps watching it.
-- **CPU Affinity: the helper's banner no longer says its state twice** ("Not running: Not running: …").
-- **CPU Affinity: "Not set up" says what to do.** When AgentTweaker runs from somewhere else than `C:\Program Files`
-  (the download folder, for example), it does not set up the helper from there. The message used to say only "start
-  AgentTweaker from its folder in C:\Program Files"; it now points to **Install…** at the top of the window.
-- **Home: the hint "Network power saving" says where the setting is.** "Windows may switch the adapter off" is the box
-  "Allow the computer to turn off this device to save power" in Device Manager. The hint used to point to the
-  Network page for it, where that box is only shown; driver settings such as Energy-Efficient Ethernet are the ones
-  you change there.
+- **Network: driver settings can be changed.** In 1.1.0 Windows refused every change on Network › Driver settings,
+  and with it the Optimizer's tests of a network card setting; nothing was changed and the page said so. The changes
+  now go through. A change counts as in effect right away, where it used to wait for a restart: the card restarts
+  itself, and the connection drops for a few seconds.
+- **Recovery: a second core for the same device no longer reads as "Changed by something else".** If you picked a
+  core for a device on Interrupts and later another one, the first change said **Changed by something else** after
+  a restart. It now says that a later change set the same setting again, also for changes made with 1.1.0.
 
 ## What's in it
 
 - **Home** — your PC at a glance: the **PC check** (power plan, graphics driver, interrupts, network power saving,
   overlays you switched off and more; every finding marked measured, documented or not proven), the live load of
-  every core, and **Record while gaming**, which shows the cores your game really uses and the devices that work on
-  them.
+  every core, **Your cores and games** (three steps that record your game and move your devices off Core 0 and off
+  the game's cores) and **Share your setup**.
 - **System** and **USB Map** — the processor, every graphics card and whether every device works; every USB
   controller with what is plugged into it and how fast, **Keep awake** for a device Windows should not switch off,
   and the switch for maker apps that install themselves.
 - **Power** — your power plans as cards, what a plan does in plain rows, every setting, hidden ones too (those not
-  on AgentTweaker's list need **Expert options** to change), backups and a comparison of two plans.
-- **Interrupts** — which processor core handles each device: **Windows decides** or **Pick cores** on a map of your
-  processor, and **Measure**, which shows which drivers keep the processor busy and where their work runs.
+  on AgentTweaker's list need **Expert options** to change), backups, a comparison of two plans, and **Gaming
+  Power**, the plan AgentTweaker brings along.
+- **Interrupts** — which processor core handles one device: **Windows decides** or **Pick cores** on a map of your
+  processor, and **Measure**, which shows which drivers keep the processor busy and where their work runs. For all
+  devices at once, it points to Home's guided steps.
 - **CPU Affinity** — which cores a program may use: **Just this time…** for the running program, or **Every time it
   starts…**, which a small helper applies whenever the program starts, from the moment someone signs in. When a
   game refuses a hard affinity, it gets the same cores as CPU sets.
@@ -92,6 +109,12 @@ proven. The Overlays page never calls an overlay a fault: whether one costs anyt
 measure. On my PC no Optimizer test that ran to the end found an option that was clearly better, and that is a result
 it is built to report.
 
+The device plan on Home is the one place with a fixed rule: keep devices off Core 0 and off the game's cores, and
+give the graphics card, the mouse and the network adapter a core each. It is my own rule from tuning my PC and from
+InputLab, not something AgentTweaker measured to be better on yours. What it does measure is where the device work
+was before and after. On my PC the work on Core 0 went from 10.3% to 0.9% of that core; whether a game feels
+smoother with that, I cannot tell you from one evening.
+
 ## Tested hardware and limits
 
 One PC: AMD Ryzen 7 9800X3D, NVIDIA GeForce RTX 5070, Killer E3100G 2.5 GbE, four AMD USB controllers, Windows 11 Pro
@@ -113,17 +136,37 @@ One PC: AMD Ryzen 7 9800X3D, NVIDIA GeForce RTX 5070, Killer E3100G 2.5 GbE, fou
   restart. The option was written, Windows restarted, **Resume** found it confirmed by Windows and measured it. The
   test was then stopped with **Abort and restore…**, and after a second restart Windows reported the original core
   again. The test was not run to its end: its double-check would have needed two more restarts.
+- Done there for real, new in 1.2.0, the device plan: all eight devices were put back to Windows' default on
+  Interrupts, then Apex Legends was recorded for two minutes in a match while EA Javelin ran. The plan for seven
+  devices was written from Home and Windows restarted. Windows then reported six of them on their new cores; for
+  the sound controller, a trace showed all 2,986 interrupts of its driver on its new core. A second recording put
+  the device work on Core 0 at 0.9% of that core, down from 10.3%, and on the graphics card's new core at 8.9%, up
+  from 0.2%.
+- That second recording also found one core at 30% game load that had been at 25%, so it asked for two USB
+  controllers to move once more. The rule that a free core close to the game's load is the last choice was added
+  because of that, and has run in automated tests only since.
+- Also done there for real with 1.2.0's test builds: two driver settings of the network card changed on the Network
+  page and one changed and undone on Recovery, each read back, the connection down for a few seconds;
+  **Share my setup** opened once; Gaming Power is the plan in use there, but it was imported by hand before this
+  version.
+- New in 1.2.0 and not yet done on a real PC: **Add and use…** for Gaming Power and its undo; saving the rule of
+  step 1 from Home (my game's rule was made on CPU Affinity, and Home recognised it); the button **Check with a
+  10-second trace** in the window (the same check ran against my PC's devices and a real trace outside the
+  window); the Optimizer's **Show** picker and its warning about open games.
+- The rules for Intel processors with performance and efficiency cores and for AMD processors with 3D V-Cache on
+  one of two core groups have only run in automated tests with made-up processors. If you have one, I would like
+  to hear what the plan proposes.
 - New in 1.1.0 and not yet done on a real PC: the loaded-files check against a game (games with anti-cheat usually
   hide that list). No device that brings a maker's installer was plugged in, so whether such an installer really
   stays away is not checked; Microsoft does not document that setting, and the page says so. No queue of Optimizer
   tests has been started on a real PC.
 - The fixes were seen on this PC, with two exceptions that run in automated tests only: the Interrupts row **not
   confirmed**, and the banner's sentence for a window without administrator rights.
-- Still not done on a real PC: a network card's driver settings, MSI mode, interrupt priority, battery values,
-  switching the power plan, a change to a plan that is not active, undoing **Keep awake**, an Optimizer test through
-  its double-check to the end, a window without administrator rights. Through the pages as reworked for 1.0.0, real
-  changes of mine have so far gone through Overlays, USB Map (maker apps), the Optimizer and Recovery; not yet
-  through Power, Interrupts or Network.
+- Still not done on a real PC: MSI mode, interrupt priority, battery values, switching the power plan, a change to
+  a plan that is not active, undoing **Keep awake**, an Optimizer test through its double-check to the end, a
+  window without administrator rights. Through the pages as reworked for 1.0.0, real changes of mine have now gone
+  through Home, Interrupts, Network, Overlays, USB Map (maker apps), the Optimizer and Recovery; not yet through
+  Power.
 - Not tried: Intel and hybrid processors, two-CCD X3D processors, several graphics cards, Wi-Fi, laptops, Windows 10.
 
 The full list is in the README on GitHub (**Tested hardware**, **Known limitations**, **Is it safe?**).
@@ -144,12 +187,12 @@ The full list is in the README on GitHub (**Tested hardware**, **Known limitatio
 - Automatic CPU rules set up one Task Scheduler task. It starts a small helper with full rights, as the Windows system
   account, whenever someone signs in, and applies your rules to matching programs of every account. Removing the last
   rule removes the task.
-- From 1.0.0 or a test build: close AgentTweaker, unpack the new zip, start its `AgentTweaker.exe` and click
+- From 1.1.0, 1.0.0 or a test build: close AgentTweaker, unpack the new zip, start its `AgentTweaker.exe` and click
   **Update…**. Your rules and your undo information are kept.
 
 ## Verify the download
 
 - The zip's **SHA-256** is on the release page. Check it in PowerShell:
-  `Get-FileHash .\AgentTweaker-v1.1.0-win-x64.zip -Algorithm SHA256`
+  `Get-FileHash .\AgentTweaker-v1.2.0-win-x64.zip -Algorithm SHA256`
 - `BUILD-INFO.txt` names the version, the build time, the source fingerprint, the .NET SDK, the bundled .NET
   runtime and the obfuscation tool, and whether the unit tests passed.
