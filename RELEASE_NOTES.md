@@ -1,10 +1,22 @@
-# AgentTweaker v1.2.1 — the device plan no longer gives up when your game loads every core
+# AgentTweaker v1.2.2 — a device plan from every recording, also when your game hardly loads the processor
 
-**AgentTweaker is a free Windows tool that shows how your PC is built and helps you tune it. Version 1.2.1 fixes
-Home's device plan, which was new in 1.2.0: on the first PC other than mine it said "Nothing to move" while nine
-devices worked on Core 0. It now gives a plan there too. Everything 1.2.0 added (the three guided steps on Home,
-Gaming Power, Share my setup) is listed below. As before, you see and confirm every change, and every change can be
-undone.**
+**AgentTweaker is a free Windows tool that shows how your PC is built and helps you tune it. Versions 1.2.1 and
+1.2.2, both from the same day, fix Home's device plan, which was new in 1.2.0. On the first PC other than mine it
+said "Nothing to move" while nine devices worked on Core 0, because the game loaded every core; 1.2.1 gives a plan
+there. 1.2.2 closes the other case without a plan: a recording in which the game hardly loaded the processor.
+Everything 1.2.0 added (the three guided steps on Home, Gaming Power, Share my setup) is listed below. As before, you
+see and confirm every change, and every change can be undone.**
+
+## Fixed in 1.2.2
+
+- **Home: "No plan from this recording" when the game hardly loaded the processor.** With a light game, a game
+  limited by the graphics card, or a recording of the menu, no core reaches the load of a game core (the busiest
+  core stays under 25%). Until 1.2.1 the plan stopped there and left every device where it was, on Core 0 too. It
+  now moves them off Core 0 to the quietest cores, with a core each for the graphics card, the mouse and the
+  network adapter. The plan says that such a recording shows no cores the game needs, and that a recording during
+  a match may choose other cores.
+- **Step 2 no longer says "Nothing to do" for such a recording** while step 3 has a plan. It says that the game
+  hardly loaded the processor: it is probably limited by the graphics card, or it was the menu and not a match.
 
 ## Fixed in 1.2.1
 
@@ -175,6 +187,9 @@ One PC: AMD Ryzen 7 9800X3D, NVIDIA GeForce RTX 5070, Killer E3100G 2.5 GbE, fou
   page and one changed and undone on Recovery, each read back, the connection down for a few seconds;
   **Share my setup** opened once; Gaming Power is the plan in use there, but it was imported by hand before this
   version.
+- New in 1.2.2 and not yet done on a real PC: the plan from a recording in which the game hardly loaded the
+  processor. It runs in automated tests, among them the 6,000 made-up PCs named below. A plan from the menu is
+  only as good as the menu: it takes the devices off Core 0, but it cannot know the game's cores.
 - New in 1.2.1 and not yet done on a real PC: the plan for a game that loads every core. It was built from the
   report of that second PC and runs in automated tests with its numbers, and in a test that plays through 6,000
   made-up PCs (4 to 24 cores, Intel with efficiency cores, AMD with two core groups, any load, any set of devices)
@@ -219,12 +234,12 @@ The full list is in the README on GitHub (**Tested hardware**, **Known limitatio
 - Automatic CPU rules set up one Task Scheduler task. It starts a small helper with full rights, as the Windows system
   account, whenever someone signs in, and applies your rules to matching programs of every account. Removing the last
   rule removes the task.
-- From 1.2.0, 1.1.0, 1.0.0 or a test build: close AgentTweaker, unpack the new zip, start its `AgentTweaker.exe` and click
+- From 1.2.1, 1.2.0, 1.1.0, 1.0.0 or a test build: close AgentTweaker, unpack the new zip, start its `AgentTweaker.exe` and click
   **Update…**. Your rules and your undo information are kept.
 
 ## Verify the download
 
 - The zip's **SHA-256** is on the release page. Check it in PowerShell:
-  `Get-FileHash .\AgentTweaker-v1.2.1-win-x64.zip -Algorithm SHA256`
+  `Get-FileHash .\AgentTweaker-v1.2.2-win-x64.zip -Algorithm SHA256`
 - `BUILD-INFO.txt` names the version, the build time, the source fingerprint, the .NET SDK, the bundled .NET
   runtime and the obfuscation tool, and whether the unit tests passed.
