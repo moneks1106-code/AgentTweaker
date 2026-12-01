@@ -1,10 +1,35 @@
-# AgentTweaker v1.2.0 — devices off Core 0 and your game's cores, Gaming Power, Share my setup
+# AgentTweaker v1.2.1 — the device plan no longer gives up when your game loads every core
 
-**AgentTweaker is a free Windows tool that shows how your PC is built and helps you tune it. Version 1.2.0 adds three
-guided steps on Home that record your own game and then move your devices off Core 0 and off the cores the game
-loads, a power plan for gaming that it brings along, and a report of your setup you can share. It also makes the
-Network page's driver settings work, which Windows refused in 1.1.0. As before, you see and confirm every change, and
-every change can be undone.**
+**AgentTweaker is a free Windows tool that shows how your PC is built and helps you tune it. Version 1.2.1 fixes
+Home's device plan, which was new in 1.2.0: on the first PC other than mine it said "Nothing to move" while nine
+devices worked on Core 0. It now gives a plan there too. Everything 1.2.0 added (the three guided steps on Home,
+Gaming Power, Share my setup) is listed below. As before, you see and confirm every change, and every change can be
+undone.**
+
+## Fixed in 1.2.1
+
+- **Home: "Nothing to move: no core is free" while every device sat on Core 0.** The report came from a second PC,
+  a Ryzen 7 9800X3D with nine devices on the Windows default. Apex Legends, kept off Core 0, loaded all seven other
+  cores there, between 35% and 53%. By the rule of 1.2.0 each of them was a game core, so no core counted as free
+  and the plan gave up, with 14.6% device work on Core 0. The plan now uses the game cores with the least load in
+  that case. Core 0 still takes no device, and neither does the game's busiest core.
+- **Graphics card, mouse and network adapter no longer share when only one or two cores are free.** In 1.2.0 they
+  all went to the one free core together. Each now gets a core to itself, on the least-loaded game cores when it
+  has to be. The other devices (sound, the other USB controllers) are light and share the next core.
+- **The next recording does not move everything again.** Where game cores take devices, a core a device already has
+  counts as 10 points less loaded, so a match that looks a little different does not ask for new moves.
+
+## Changed in 1.2.1
+
+- **The plan says first what is wrong.** Above the plan, Home now says how many devices work on Core 0 or have no
+  core set, and how much of the recording Core 0 spent on device work. It says so from 2% on; about 1% is normal.
+- **Without a core ranking from Windows, the table still has a Rank.** On that second PC Windows reported no
+  ranking of the cores, although it has the same processor as mine, where Windows reports one. The ranking comes
+  from the main board (on AMD: the BIOS settings **CPPC** and **CPPC Preferred Cores**). Without it, the table of
+  cores ranks by your recording, the cores the game loaded most first, and says whose ranking it shows. The column
+  is now called **Rank**.
+- **A game that loads nearly every core.** The first line of a recording names the three busiest cores instead of
+  listing all of them.
 
 ## New in 1.2.0
 
@@ -52,14 +77,14 @@ every change can be undone.**
 - **Interrupts: Open the guided steps.** The page for one device at a time now points to Home's three steps for all
   devices at once.
 
-## Changed
+## Changed in 1.2.0
 
 - **Sound controllers are ordinary devices now.** Windows files the sound controller of a main board and of a
   graphics card ("High Definition Audio Controller") under System devices, so AgentTweaker treated it as an unknown
   system device and offered its core only with **Expert options**. It is now recognised by what it is. The Interrupts
   page offers it like a graphics card or a USB controller, and Home's device plan moves it.
 
-## Fixed
+## Fixed in 1.2.0
 
 - **Network: driver settings can be changed.** In 1.1.0 Windows refused every change on Network › Driver settings,
   and with it the Optimizer's tests of a network card setting; nothing was changed and the page said so. The changes
@@ -110,8 +135,9 @@ measure. On my PC no Optimizer test that ran to the end found an option that was
 it is built to report.
 
 The device plan on Home is the one place with a fixed rule: keep devices off Core 0 and off the game's cores, and
-give the graphics card, the mouse and the network adapter a core each. It is my own rule from tuning my PC and from
-InputLab, not something AgentTweaker measured to be better on yours. What it does measure is where the device work
+give the graphics card, the mouse and the network adapter a core each. Where a game leaves too few cores free for
+that, the game cores with the least load are used and its busiest core stays clear. It is my own rule from tuning
+my PC and from InputLab, not something AgentTweaker measured to be better on yours. What it does measure is where the device work
 was before and after. On my PC the work on Core 0 went from 10.3% to 0.9% of that core; whether a game feels
 smoother with that, I cannot tell you from one evening.
 
@@ -149,6 +175,12 @@ One PC: AMD Ryzen 7 9800X3D, NVIDIA GeForce RTX 5070, Killer E3100G 2.5 GbE, fou
   page and one changed and undone on Recovery, each read back, the connection down for a few seconds;
   **Share my setup** opened once; Gaming Power is the plan in use there, but it was imported by hand before this
   version.
+- New in 1.2.1 and not yet done on a real PC: the plan for a game that loads every core. It was built from the
+  report of that second PC and runs in automated tests with its numbers, and in a test that plays through 6,000
+  made-up PCs (4 to 24 cores, Intel with efficiency cores, AMD with two core groups, any load, any set of devices)
+  and checks that no device is left on Core 0 and that a second recording asks for nothing more. Nobody has applied
+  such a plan and restarted yet. Which devices count as light is a rule by kind of device, not a measurement:
+  Windows refuses a recording per device while a game with anti-cheat runs.
 - New in 1.2.0 and not yet done on a real PC: **Add and use…** for Gaming Power and its undo; saving the rule of
   step 1 from Home (my game's rule was made on CPU Affinity, and Home recognised it); the button **Check with a
   10-second trace** in the window (the same check ran against my PC's devices and a real trace outside the
@@ -187,12 +219,12 @@ The full list is in the README on GitHub (**Tested hardware**, **Known limitatio
 - Automatic CPU rules set up one Task Scheduler task. It starts a small helper with full rights, as the Windows system
   account, whenever someone signs in, and applies your rules to matching programs of every account. Removing the last
   rule removes the task.
-- From 1.1.0, 1.0.0 or a test build: close AgentTweaker, unpack the new zip, start its `AgentTweaker.exe` and click
+- From 1.2.0, 1.1.0, 1.0.0 or a test build: close AgentTweaker, unpack the new zip, start its `AgentTweaker.exe` and click
   **Update…**. Your rules and your undo information are kept.
 
 ## Verify the download
 
 - The zip's **SHA-256** is on the release page. Check it in PowerShell:
-  `Get-FileHash .\AgentTweaker-v1.2.0-win-x64.zip -Algorithm SHA256`
+  `Get-FileHash .\AgentTweaker-v1.2.1-win-x64.zip -Algorithm SHA256`
 - `BUILD-INFO.txt` names the version, the build time, the source fingerprint, the .NET SDK, the bundled .NET
   runtime and the obfuscation tool, and whether the unit tests passed.
