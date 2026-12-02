@@ -10,6 +10,13 @@ I also make [InputLab](https://github.com/moneks1106-code/InputLab), the mouse a
 
 It is free and it stays free. If it helps you, you can [support it](#support); nothing is unlocked by that. Questions, results and quick help: the [InputLab Discord](https://discord.gg/3kEktvD4zm), which is for AgentTweaker too.
 
+**Prefer to watch?** Here is the full video guide:
+
+<p align="center">
+  <a href="https://youtu.be/eB1nm0kngJg"><img src="https://img.youtube.com/vi/eB1nm0kngJg/maxresdefault.jpg" width="640" alt="Video: Most PC Tweaks Do NOTHING – This Free Tool Proves It | AgentTweaker (Full Guide)"></a><br>
+  <a href="https://youtu.be/eB1nm0kngJg"><img src="https://img.shields.io/badge/Watch_the_full_guide-FF0000?style=for-the-badge&logo=youtube&logoColor=white" height="36" alt="Watch the full guide on YouTube"></a>
+</p>
+
 ## Download and run
 
 1. Get the latest `AgentTweaker-vX.Y.Z-win-x64.zip` from [Releases](../../releases), under **Assets** (not "Source code").
