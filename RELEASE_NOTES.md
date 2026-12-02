@@ -1,12 +1,51 @@
-# AgentTweaker v1.2.3 — the network adapter really moves, and tests without restarting Windows
+# AgentTweaker v1.2.4 — rules that keep their priority, a helper you can see, and an update you cannot miss
 
-**AgentTweaker is a free Windows tool that shows how your PC is built and helps you tune it. 1.2.3 comes from what
-three testers reported in two days. On one PC Home's device plan moved five devices and the network adapter stayed
-on Core 0: its driver spreads its work itself (RSS) and ignores the rule the plan wrote. The plan now sets the
-adapter's RSS as well, and it works there. On another PC the Recovery page blamed the wrong change. And the
-Optimizer no longer needs a restart of Windows after every option. Versions 1.2.1 and 1.2.2 fixed Home's device plan
-for games that load every core or hardly any; everything 1.2.0 added (the three guided steps on Home, Gaming Power,
-Share my setup) is listed below. As before, you see and confirm every change, and every change can be undone.**
+**AgentTweaker is a free Windows tool that shows how your PC is built and helps you tune it. 1.2.4 comes from one
+day of reports on Discord. One tester's Discord kept running at High although its every-start rule said Normal: the
+helper set a rule once and never looked at the priority again. It now keeps it. Another found AgentTweaker in Task
+Manager without a window and did not know what it was: Home now says when the helper runs and for which programs,
+and can switch it off. And because new downloads were started and then used without updating, a new version now
+asks to be installed when it opens. Version 1.2.3 made Home's device plan move network adapters with RSS and ended
+the restarts between Optimizer tests; versions 1.2.1 and 1.2.2 fixed the plan for games that load every core or
+hardly any; everything 1.2.0 added (the three guided steps on Home, Gaming Power, Share my setup) is listed below.
+As before, you see and confirm every change, and every change can be undone.**
+
+## Fixed in 1.2.4
+
+- **CPU Affinity: a priority from an every-start rule did not hold.** Reported by a tester: Discord had a rule with
+  priority Normal and still ran at High. The helper applied a rule when the program appeared and checked it again
+  during the first half minute, but only the cores. A program whose priority changed afterwards kept it, and a
+  process that already had its cores from the program that started it was never given the rule's priority at all.
+  The helper now compares the priority of every running program of a rule each time it looks, and sets the rule's
+  priority again when it is no longer in place; the log says so. A rule of Normal or lower is a ceiling: a program
+  that puts itself below it is left alone (browsers run the processes of background tabs at Low, and raising those
+  again and again would take processor time from the game). A rule above Normal is kept exactly. A program that
+  refuses the priority, as games with anti-cheat do, is not asked again.
+- **CPU Affinity: a process that started later got no rule while every listed program was running.** Once all
+  programs of the rules ran, the helper stopped looking at the list of running programs and only waited for one of
+  them to close. Discord and browsers start new processes all the time; those kept whatever they started with. The
+  helper now looks every 30 seconds while any program of a rule runs.
+
+## Changed in 1.2.4
+
+- **The helper gives way to everything else.** It runs with low priority now, so its look at the list of running
+  programs happens only on a core that has nothing more important to do. It still reads only that list (names and
+  priorities) and opens a program only to apply a rule. One look took under 2 ms of processor time on my PC with
+  165 programs running. The sentence "while all of them run, it does nothing at all" is gone from the page, the
+  confirmation and the task's description, because it is no longer true: it looks every 30 seconds.
+- **Home: "Running in the background".** While the helper runs, or is set up to start when you sign in, a card on
+  Home says so: what it is, for which programs it applies rules, that it has no window and no tray icon and shows up
+  in Task Manager as a second AgentTweaker, and since when it runs. **Manage rules** opens CPU Affinity's **Every
+  start** tab; **Switch off…** removes every every-start rule and the helper after one question that lists them.
+  The card is not there while nothing runs in the background.
+- **A new download asks to be installed when it opens.** Until now a banner at the top offered **Install…** or
+  **Update…**, and it was overlooked: people went on working in a copy that was not installed while the installed
+  one and its helper stayed on the old version. Now a window in the middle of the screen asks right at the start:
+  **Update now** when an older version is installed, **Install now** when none is, and **Open the installed
+  version** when you started an old copy and a newer one is installed. **Not now** leaves everything as it is, and
+  the banner stays. In a window with administrator rights this question is the installation's own confirmation and
+  shows what is copied where; without them Windows asks for those rights next, and the confirmation comes after.
+  Nothing is asked when the same version is installed already.
 
 ## Fixed in 1.2.3
 
@@ -229,6 +268,17 @@ One PC: AMD Ryzen 7 9800X3D, NVIDIA GeForce RTX 5070, Killer E3100G 2.5 GbE, fou
   page and one changed and undone on Recovery, each read back, the connection down for a few seconds;
   **Share my setup** opened once; Gaming Power is the plan in use there, but it was imported by hand before this
   version.
+- New in 1.2.4 and done for real on my PC, once: the window at the start (**Update now** from the unpacked
+  download, with 1.2.3 installed and six every-start rules) and the update itself. Afterwards 1.2.4 was in
+  `C:\Program Files`, its helper ran with low priority, and Home's card showed it. The helper's log then showed two
+  Chrome processes that started later getting their cores, and 23 Chrome processes that Chrome itself runs at Low
+  were left alone.
+- Not seen with 1.2.4: a priority being set back. During a Discord call of 20 minutes all six Discord processes
+  stayed at Normal on my PC, also with 1.2.3, so what put the tester's Discord at High is not known. The two gaps
+  described above are closed and run in automated tests; whether one of them was his cause only his PC can say.
+  Not clicked through either: **Install now** with nothing installed, **Open the installed version** from an old
+  copy, the path through the Windows prompt in a window without administrator rights, and Home's **Switch off…**
+  (it would have removed my own rules).
 - New in 1.2.3 and done for real on one PC other than mine (Ryzen 7 5800X3D, Intel I211, Call of Duty): the device
   plan with a network adapter's RSS. Recorded, applied, Windows restarted; afterwards Windows reported all four of
   the adapter's interrupts on the chosen core, RSS on that one processor, and every change on Recovery green,
@@ -273,7 +323,7 @@ The full list is in the README on GitHub (**Tested hardware**, **Known limitatio
 ## System requirements
 
 - Windows 11 or Windows 10, 64-bit (x64); tested on Windows 11 only. Self-contained: the .NET 10 runtime is
-  included — unpack the zip, start `AgentTweaker.exe` and click **Install…** at the top of the window.
+  included — unpack the zip, start `AgentTweaker.exe` and click **Install now** in the window that opens.
 - **Unsigned.** On the first run Windows SmartScreen may say "Windows protected your PC" — click **More info → Run
   anyway**. With Smart App Control switched on, Windows blocks the app (there is no "Run anyway").
 - Without administrator rights AgentTweaker only looks. A change needs them: click **Restart as administrator** at the
@@ -287,8 +337,9 @@ The full list is in the README on GitHub (**Tested hardware**, **Known limitatio
 - Automatic CPU rules set up one Task Scheduler task. It starts a small helper with full rights, as the Windows system
   account, whenever someone signs in, and applies your rules to matching programs of every account. Removing the last
   rule removes the task.
-- From 1.2.1, 1.2.0, 1.1.0, 1.0.0 or a test build: close AgentTweaker, unpack the new zip, start its `AgentTweaker.exe` and click
-  **Update…**. Your rules and your undo information are kept.
+- From 1.2.3 or any earlier version, or a test build: close AgentTweaker, unpack the new zip, start its
+  `AgentTweaker.exe` and click **Update now** in the window that opens. Your rules and your undo information are
+  kept.
 
 ## Verify the download
 
