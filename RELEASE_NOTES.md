@@ -1,11 +1,53 @@
-# AgentTweaker v1.2.2 — a device plan from every recording, also when your game hardly loads the processor
+# AgentTweaker v1.2.3 — the network adapter really moves, and tests without restarting Windows
 
-**AgentTweaker is a free Windows tool that shows how your PC is built and helps you tune it. Versions 1.2.1 and
-1.2.2, both from the same day, fix Home's device plan, which was new in 1.2.0. On the first PC other than mine it
-said "Nothing to move" while nine devices worked on Core 0, because the game loaded every core; 1.2.1 gives a plan
-there. 1.2.2 closes the other case without a plan: a recording in which the game hardly loaded the processor.
-Everything 1.2.0 added (the three guided steps on Home, Gaming Power, Share my setup) is listed below. As before, you
-see and confirm every change, and every change can be undone.**
+**AgentTweaker is a free Windows tool that shows how your PC is built and helps you tune it. 1.2.3 comes from what
+three testers reported in two days. On one PC Home's device plan moved five devices and the network adapter stayed
+on Core 0: its driver spreads its work itself (RSS) and ignores the rule the plan wrote. The plan now sets the
+adapter's RSS as well, and it works there. On another PC the Recovery page blamed the wrong change. And the
+Optimizer no longer needs a restart of Windows after every option. Versions 1.2.1 and 1.2.2 fixed Home's device plan
+for games that load every core or hardly any; everything 1.2.0 added (the three guided steps on Home, Gaming Power,
+Share my setup) is listed below. As before, you see and confirm every change, and every change can be undone.**
+
+## Fixed in 1.2.3
+
+- **Home: a network adapter that stayed on Core 0 although the plan moved it.** Seen on a tester's PC with an Intel
+  I211: after the restart five of six devices were on their new cores, and Recovery said **Not confirmed** for the
+  whole change. The adapter's driver uses RSS and places one interrupt for each processor RSS may use, whatever rule
+  is stored for the device. The plan now also sets the adapter's RSS processors, with Windows' own RSS setting (what
+  `Set-NetAdapterRss` writes): the first and the last processor RSS may use are the new core, and one processor at
+  most. On that PC all of the adapter's interrupts then sat on the one core the plan chose, and every change on
+  Recovery was green. The adapter restarts as soon as you apply the plan (the connection drops for a few seconds);
+  the review says so. An adapter without RSS, or with RSS off, is moved by its rule alone, as before.
+- **Recovery: "Changed by something else" on the wrong change.** Seen on a second tester's PC: a core for the
+  graphics card, then another, then a third; later something outside AgentTweaker put the second value back. The
+  first change stayed red for days (expected its own value), and the third, whose value was really gone, said
+  **Applied**. A setting is now judged on the last change that wrote it. At every start AgentTweaker looks again at
+  where devices work (their interrupt rules and a network adapter's RSS): a value something else changed since is
+  reported on the change that set it last, and an entry that was red for a value that is in place again turns green.
+- **Recovery: a change that was "Not confirmed" stays red no longer once it holds.** It was judged once, after its
+  restart, and then stayed red until it was undone. It is looked at again at every start.
+- **Recovery: the reason of "Not confirmed" named one processor where there were several.** It said "9 of 10
+  interrupt messages are assigned to CPU 0" for an adapter whose messages were on seven processors. It now names all
+  of them, and says when a driver spreads them itself and a restart will not change that.
+
+## Changed in 1.2.3
+
+- **"Allow changes" is on when AgentTweaker starts with administrator rights.** Until 1.2.2 it had to be turned on,
+  with a confirmation, at every start. Three testers asked for this. What protects your PC is unchanged: nothing is
+  written before you have seen it in the review and confirmed it, and everything can be undone. Without
+  administrator rights AgentTweaker still only looks, and turning the switch off still stops every change.
+- **The Optimizer restarts devices in place by default, for everybody.** Until 1.2.2 a test of four cores for one
+  device needed about five restarts of Windows, unless **Expert options** was on and **Restart devices in place**
+  was ticked at every start. It is now ticked from the start and no longer an expert option, for single tests and for
+  several in a row. A test still names every device it restarts, with what you will notice (the screen goes black,
+  the network drops), before you approve it. Untick it to use Windows restarts as before.
+- **Several tests in a row: you choose how they measure.** New on the card **Tests in a row**: **Measurement**
+  (automatic, or one measurement for every ticked test), **Compared on** (the value an option must be better on:
+  the average, the slowest 1% or 0.1% of frames, ...) and **Options per test** (it was fixed at 4). With a
+  measurement chosen, a device can be ticked that no unattended measurement fits, such as a USB controller.
+- **Optimizer › Numbers: every other value at a glance.** The slowest 1% and 0.1% of frames and every other value
+  a test measured were behind the **Show** box. They are now also listed under the table, with your current setting
+  and every option, after the first measurement. They did not decide the test and are not double-checked.
 
 ## Fixed in 1.2.2
 
@@ -187,6 +229,16 @@ One PC: AMD Ryzen 7 9800X3D, NVIDIA GeForce RTX 5070, Killer E3100G 2.5 GbE, fou
   page and one changed and undone on Recovery, each read back, the connection down for a few seconds;
   **Share my setup** opened once; Gaming Power is the plan in use there, but it was imported by hand before this
   version.
+- New in 1.2.3 and done for real on one PC other than mine (Ryzen 7 5800X3D, Intel I211, Call of Duty): the device
+  plan with a network adapter's RSS. Recorded, applied, Windows restarted; afterwards Windows reported all four of
+  the adapter's interrupts on the chosen core, RSS on that one processor, and every change on Recovery green,
+  among them the two earlier ones that had been red. Not done on a real PC: undoing that change, any other network
+  adapter with RSS, and an adapter on a PC with more than one processor group (left to its rule alone).
+- New in 1.2.3 and not yet done on a real PC: everything else in it. The new defaults of **Allow changes** and
+  **Restart devices in place**, the choices for several tests in a row and the overview under Numbers run in
+  automated tests only. Restarting devices in place itself was used on my PC with Expert options before; as the
+  default for everybody it is new. The Recovery fixes were built from the second tester's journal and run in
+  automated tests with its sequence of changes; what put his value back is not known.
 - New in 1.2.2 and not yet done on a real PC: the plan from a recording in which the game hardly loaded the
   processor. It runs in automated tests, among them the 6,000 made-up PCs named below. A plan from the menu is
   only as good as the menu: it takes the devices off Core 0, but it cannot know the game's cores.
@@ -224,9 +276,10 @@ The full list is in the README on GitHub (**Tested hardware**, **Known limitatio
   included — unpack the zip, start `AgentTweaker.exe` and click **Install…** at the top of the window.
 - **Unsigned.** On the first run Windows SmartScreen may say "Windows protected your PC" — click **More info → Run
   anyway**. With Smart App Control switched on, Windows blocks the app (there is no "Run anyway").
-- AgentTweaker starts in view-only mode, every time. A change needs administrator rights and **Allow changes**: click
-  **Restart as administrator** at the bottom left (shown only while it runs without administrator rights), then turn
-  on **Allow changes**. Leave **Expert options** off unless you know why you want it.
+- Without administrator rights AgentTweaker only looks. A change needs them: click **Restart as administrator** at the
+  bottom left (shown only while it runs without administrator rights). **Allow changes** is on by itself then (since
+  1.2.3); turn it off to make sure nothing can be changed. Leave **Expert options** off unless you know why you want
+  it.
 - Recordings with Windows' event tracing (Interrupts, GPU Affinity, Network, Benchmark's **Driver activity** and frame
   capture) and PresentMon need administrator rights too. While a game with kernel anti-cheat runs (seen with Apex
   Legends and EA Javelin), Windows refuses these recordings: close the game first. Everything else is built to run
@@ -240,6 +293,6 @@ The full list is in the README on GitHub (**Tested hardware**, **Known limitatio
 ## Verify the download
 
 - The zip's **SHA-256** is on the release page. Check it in PowerShell:
-  `Get-FileHash .\AgentTweaker-v1.2.2-win-x64.zip -Algorithm SHA256`
+  `Get-FileHash .\AgentTweaker-v1.2.3-win-x64.zip -Algorithm SHA256`
 - `BUILD-INFO.txt` names the version, the build time, the source fingerprint, the .NET SDK, the bundled .NET
   runtime and the obfuscation tool, and whether the unit tests passed.
