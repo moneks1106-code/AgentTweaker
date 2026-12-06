@@ -1,14 +1,156 @@
-# AgentTweaker v1.2.4 — rules that keep their priority, a helper you can see, and an update you cannot miss
+# AgentTweaker v1.3.0 — updates from inside the app, every recommended step in one list, and a safety fix for Power
 
-**AgentTweaker is a free Windows tool that shows how your PC is built and helps you tune it. 1.2.4 comes from one
-day of reports on Discord. One tester's Discord kept running at High although its every-start rule said Normal: the
-helper set a rule once and never looked at the priority again. It now keeps it. Another found AgentTweaker in Task
-Manager without a window and did not know what it was: Home now says when the helper runs and for which programs,
-and can switch it off. And because new downloads were started and then used without updating, a new version now
-asks to be installed when it opens. Version 1.2.3 made Home's device plan move network adapters with RSS and ended
-the restarts between Optimizer tests; versions 1.2.1 and 1.2.2 fixed the plan for games that load every core or
-hardly any; everything 1.2.0 added (the three guided steps on Home, Gaming Power, Share my setup) is listed below.
-As before, you see and confirm every change, and every change can be undone.**
+**AgentTweaker is a free Windows tool that shows how your PC is built and helps you tune it. 1.3.0 updates itself:
+when a new version is out, AgentTweaker says so when its window opens, and one click on Update now downloads it,
+checks it and installs it. You need the zip one last time, for 1.3.0 itself. Versions 1.2.5 to 1.2.7 were not
+published on their own: everything they changed is in this download and listed below. Version 1.2.7 put every step
+AgentTweaker recommends into one list on Home: a ring counts how many are done on your PC, and each step has a
+button that takes you to it. The PC check has a new row for the age of your network driver, no longer says a
+graphics card shares its core with its own PCIe root port, and the banner that asks for a restart can restart
+Windows for you. Version 1.2.6 was a safety fix for Power. A power plan that holds interrupt steering
+mode "Default" together with a target load of 0 stopped
+Windows with a blue screen the moment it was put to use, and again at every start. Windows offers both values, so
+AgentTweaker accepted them. It no longer writes a target load of 0, does not set the mode to "Default" in a plan
+whose target load is 0, and does not put a plan to use that holds both. Version 1.2.5 let an every-start rule be
+changed where it is listed, picked several processes at once and put a device's MSI mode in sight; version 1.2.4
+made the helper keep a rule's priority, showed the
+helper on Home and made a new download ask to be installed; version 1.2.3 made Home's device plan move network
+adapters with RSS and ended the restarts between Optimizer tests; versions 1.2.1 and 1.2.2 fixed the plan for games
+that load every core or hardly any; everything 1.2.0 added (the three guided steps on Home, Gaming Power, Share my
+setup) is listed below. As before, you see and confirm every change, and every change can be undone.**
+
+## New in 1.3.0
+
+- **Updates from inside the app.** Until now every new version meant: download the zip, unpack it, start it and
+  click **Update now**. From 1.3.0 on, AgentTweaker looks for a new version itself each time its window opens. When
+  one is out, a window says so ("AgentTweaker 1.4.0 is out") with **Update now** and **Later**. After **Later**
+  nothing happens, and a banner at the top of the window keeps the offer. **Update now** downloads the release's zip
+  from this page, checks it against the SHA-256 GitHub holds for that file, and unpacks it into a folder only
+  administrators can change (`C:\ProgramData\AgentTweaker\update`). The new version then installs itself with the
+  steps **Update…** has used since 1.1.0: the helper stops, the files are copied to `C:\Program Files\AgentTweaker`
+  and compared, the version you had is kept until the new one is in place and put back if a step fails, and the
+  helper starts again. AgentTweaker opens as the new version and says so once at the top. Your rules, undo
+  information and measurements are kept. A small window shows the download with **Stop**; a stopped or failed
+  download changes nothing. In a window without administrator rights, Windows asks for them first.
+  **You need the zip one last time**: 1.3.0 is the first version that can do this, so it is installed the old way.
+- **What the look for a new version sends.** One request to GitHub: which release of AgentTweaker is the latest.
+  It names the program and nothing else: no version, no id, nothing about you, your PC or your measurements.
+  GitHub sees the address the request comes from, as every website does. Only the window asks, once each time it
+  opens; the helper that applies your automatic CPU rules never does. No web page is opened. To switch the look
+  off, set the Windows environment variable `AGENTTWEAKER_UPDATE_CHECK` to `off`. Until now the README said "no
+  update check"; that sentence is changed, and this is the one thing AgentTweaker asks the internet by itself.
+- **What of it is tested, and what is not.** Finding the latest release, downloading it, checking it against
+  GitHub's SHA-256 and unpacking it were run against the real 1.2.4 release. The installation that follows uses the
+  same steps as **Update…**, which I have used for real several times since 1.1.0. But the whole way, from the
+  click on **Update now** to the new version opening, has not run for real yet: no later release existed to update
+  to. The first real one is the update from 1.3.0 to the version after it. If it fails, the version you have stays
+  installed, and the zip from this page works as before. The path through the Windows prompt in a window without
+  administrator rights has not been run either.
+
+## Changed in 1.3.0
+
+- **Power, Compare: on a PC without a battery, only what differs while plugged in is counted and listed.** Seen
+  while testing this version: two plans read "52 settings differ", and more than half of those differed only in
+  their on-battery values, which change nothing on a desktop PC. A setting that differs only on battery is now
+  counted apart. On a PC without a battery the table lists the plugged-in differences and leaves the two battery
+  columns out, and the sentence over it says how many more differ only on battery ("39 settings differ … 38 more
+  differ only on battery and are not listed"). The tick **Show on-battery values** brings them back. On a PC with a
+  battery everything is listed as before, and the sentence says how the number splits ("52 settings differ …: 20
+  plugged in, 32 only on battery").
+- **Power, Compare: the table reaches down to the edge of the window.** It was capped at a fixed height and left
+  the lower half of a tall window empty.
+
+## New in 1.2.7
+
+- **Home: "Recommended setup", every recommended step in one list.** Asked for by a tester: the PC check says what
+  it found and each page says what it can do, but nowhere could you see at a glance what AgentTweaker recommends
+  and how far you are. Right under the four tiles, a card now lists the steps, with a ring that counts them
+  ("2 of 5 recommended steps done") and a line that names the next one. The steps are **Measure your PC once**,
+  **Use the Gaming Power plan**, **Keep your game off Core 0**, **Record while gaming**, **Move the devices off
+  Core 0 and your game's cores** and, with a network cable connected, **Switch off network power saving**. Each row
+  says in one sentence where the step stands on your PC (**Done**, **To do**, **Restart Windows**, **Needs a
+  look**) and has **Open**, which goes to the page that does it, or down to **Your cores and games**. A step that
+  does not apply to your PC, is only optional on your processor or could not be read is shown as **Not needed**,
+  **Optional** or **Not read** and is not counted. The list changes nothing and judges nothing on its own: it
+  repeats the PC check, the three guided steps and the saved measurements, so it never says anything other than
+  they do.
+- **Home: the PC check has a "Network driver" row.** Asked for by a tester: Windows often installs a years-old
+  driver for a network adapter and never replaces it, and nothing here said so. The row names the year, the maker
+  and the version of the driver of the adapter in use (the cable first, else Wi-Fi). A driver of five years or more
+  is a hint, and the row says when it is the driver Windows brings along rather than the maker's. AgentTweaker does
+  not look up whether a newer driver exists and does not install one, and a newer driver is not proven to be
+  better, so the row is marked **not proven**.
+- **"Restart now…" in the restart banner.** While a change still needs a restart, the banner at the top of every
+  page said so and left you to find the Start menu. It now has **Restart now…**, which asks first (Windows closes
+  every open program) and then restarts Windows the way the Start menu does. It refuses while a measurement runs or
+  a change is being written, and it is not shown once Windows has restarted and only the check on Recovery is
+  left.
+
+## Fixed in 1.2.7
+
+- **Home: the PC check said a graphics card shares its core with its own PCIe root port.** Reported by a tester
+  who had set the root port his card sits behind to the card's processor thread: **Graphics card interrupts**
+  became a hint that named the root port. A root port's own interrupt only reports events of the port (a device
+  plugged in or waking up, link errors); the card's signals go to the processor directly. PCIe root ports and other
+  bridges no longer count as sharing the core. Any other device set to the card's core is still named.
+
+## Fixed in 1.2.6
+
+- **Power: a pair of values that stops Windows is no longer written or put to use.** Seen on my PC with a test
+  plan made by a script, not by AgentTweaker: the plan had **Interrupt Steering Mode** on **Default** and **Target
+  Load** on 0. The moment it was put to use, Windows stopped with a blue screen (bug check 0x1E, a division by zero
+  in the kernel's power management). The plan stayed the one in use, so every start ended the same way until the
+  plan in use was changed offline, from outside the running Windows. Windows declares 0 to 10,000 for Target Load, and AgentTweaker
+  accepted every value Windows declares, so it would have written the same pair. Three things are refused now, each
+  with a text that says why:
+  - a **Target Load** of 0, in any plan, plugged in or on battery. The setting shows 1 as its lowest value, and the
+    Optimizer drops a 0 from the values to test;
+  - **Interrupt Steering Mode** on **Default** in a plan whose Target Load is 0 (another program can still have
+    stored one). Every other mode can be set, and so can Default once the Target Load is 1 or more;
+  - **Use this plan…** for a plan that holds both.
+  A Target Load of 0 that is already stored is still shown as it is, and an undo that would put it back is refused.
+  Plans with a Target Load of 0 and mode 1, 3 or 4 ran for hours on the same PC; modes 2, 5 and 6 were not tried
+  with it and are not refused. Nothing in the plans Windows ships or in **Gaming Power** has this pair.
+
+## New in 1.2.5
+
+- **CPU Affinity: change an every-start rule where it is listed.** Until now a rule on **Every start** could only
+  be removed; to change its cores you had to start the program, pick it on **Set cores** and keep it again. Now a
+  click on the rule (or its **Change…**) opens it right under its row: the processor map with the cores the rule
+  has saved, the quick choices, **Strict** or **Gentle** and the priority. **Save…** asks once, showing what is
+  saved now and what will be, and then stores the rule the same way **Every time it starts…** does. The program
+  does not have to run; if it does, every running copy gets the new cores right away. **Cancel**, or a second click
+  on the row, closes the rule without changing anything.
+- **CPU Affinity: pick several processes at once.** A browser or a chat app runs as a dozen processes, and each had
+  to be picked and changed on its own. In the program list you can now hold the left mouse button and move over the
+  rows, or use Ctrl+click and Shift+click (in **All processes** too). The cards on the right then say how many are
+  picked ("chrome · 10 processes"). **Just this time…** changes all of them after one question that lists them, and
+  each gets its own row with **Undo** under **Changed since AgentTweaker started**; the result line says how many
+  Windows confirmed. **Every time it starts…** keeps one rule per program name, as before: ten picked chrome
+  processes are one rule, two different programs are two.
+
+## Changed in 1.2.5
+
+- **Interrupts: the MSI mode is always in sight.** Whether a device uses message-signaled interrupts was shown, but
+  the boxes to change it appeared only with **Expert options** on, inside a folded section, so it looked as if the
+  mode could not be changed here at all. The MSI block is now there for every device that reports MSI or MSI-X.
+  While Expert options are off, its boxes show the stored mode greyed out, and **Turn on Expert options…** next to
+  them asks the same question as the switch at the bottom left. Changing the mode still needs Expert options and
+  still goes through **Review change…**; nothing about what is written has changed.
+- **Interrupts: "Advanced options" starts open.** The rule, the priority and the MSI mode of the selected device
+  are visible without a click. The section can still be folded.
+
+## Fixed in 1.2.5
+
+- **Recovery: an undo that said "Activation failed" although everything was back.** Seen on a tester's PC: the
+  device plan of 1.2.3 had put an Intel I211 on one core, by its rule and by its RSS processors. Undoing it put both
+  values back, and after the restart the undo was marked **Activation failed** with "1 change needs attention".
+  Nothing was wrong: with the earlier RSS processors the adapter's driver spread its interrupts over several cores
+  again, as it had before the change, and the earlier rule did not overrule that, as it had not before. An undo is
+  now judged on whether the earlier values are back. Its text says when a device's driver chooses its cores itself
+  with those values, and **Technical details** calls that check **Decided by the driver**. A change (not an undo)
+  whose core a driver ignores is still **Not confirmed**, and an undo still fails when a device does not start or
+  its interrupts all sit on one wrong core.
 
 ## Fixed in 1.2.4
 
@@ -189,7 +331,8 @@ As before, you see and confirm every change, and every change can be undone.**
 
 ## What's in it
 
-- **Home** — your PC at a glance: the **PC check** (power plan, graphics driver, interrupts, network power saving,
+- **Home** — your PC at a glance: **Recommended setup** (every recommended step in one list, with how many are
+  done), the **PC check** (power plan, graphics driver, interrupts, network power saving,
   overlays you switched off and more; every finding marked measured, documented or not proven), the live load of
   every core, **Your cores and games** (three steps that record your game and move your devices off Core 0 and off
   the game's cores) and **Share your setup**.
@@ -203,7 +346,8 @@ As before, you see and confirm every change, and every change can be undone.**
   processor, and **Measure**, which shows which drivers keep the processor busy and where their work runs. For all
   devices at once, it points to Home's guided steps.
 - **CPU Affinity** — which cores a program may use: **Just this time…** for the running program, or **Every time it
-  starts…**, which a small helper applies whenever the program starts, from the moment someone signs in. When a
+  starts…**, which a small helper applies whenever the program starts, from the moment someone signs in. Several
+  processes can be picked at once, and a rule can be changed where it is listed on **Every start**. When a
   game refuses a hard affinity, it gets the same cores as CPU sets.
 - **GPU Affinity** — where your graphics card's interrupts run, numbered core suggestions, **Test these cores** with
   the Optimizer, and a five-second check that says whether they run where you set them.
@@ -268,6 +412,13 @@ One PC: AMD Ryzen 7 9800X3D, NVIDIA GeForce RTX 5070, Killer E3100G 2.5 GbE, fou
   page and one changed and undone on Recovery, each read back, the connection down for a few seconds;
   **Share my setup** opened once; Gaming Power is the plan in use there, but it was imported by hand before this
   version.
+- New in 1.2.5 and not yet done by hand on a real PC: saving a changed every-start rule from its row, and changing
+  several picked processes at once. Both run in automated tests: the rule's editor is built from the app's own page
+  and clicked through without a window, and picking with the mouse button held down is played through the same
+  steps the mouse calls. Saving and applying themselves are the steps **Every time it starts…** and **Just this
+  time…** have used since 1.0.0. The pages were looked at in a development build on my PC (the MSI block, the open
+  **Advanced options**, the program list). The Recovery fix was built from the tester's journal and runs in
+  automated tests with its sequence of changes; it has not been tried on his PC again.
 - New in 1.2.4 and done for real on my PC, once: the window at the start (**Update now** from the unpacked
   download, with 1.2.3 installed and six every-start rules) and the update itself. Afterwards 1.2.4 was in
   `C:\Program Files`, its helper ran with low priority, and Home's card showed it. The helper's log then showed two
@@ -344,6 +495,6 @@ The full list is in the README on GitHub (**Tested hardware**, **Known limitatio
 ## Verify the download
 
 - The zip's **SHA-256** is on the release page. Check it in PowerShell:
-  `Get-FileHash .\AgentTweaker-v1.2.3-win-x64.zip -Algorithm SHA256`
+  `Get-FileHash .\AgentTweaker-v1.3.0-win-x64.zip -Algorithm SHA256`
 - `BUILD-INFO.txt` names the version, the build time, the source fingerprint, the .NET SDK, the bundled .NET
   runtime and the obfuscation tool, and whether the unit tests passed.
