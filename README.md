@@ -6,7 +6,7 @@ Many tuning tools apply a fixed list of tweaks. AgentTweaker has none: it reads 
 
 I also make [InputLab](https://github.com/moneks1106-code/InputLab), the mouse and controller tester. I built AgentTweaker on my own gaming PC: AMD Ryzen 7 9800X3D, NVIDIA GeForce RTX 5070, Windows 11. So far, that is the only PC I have tested it on. It has been public since 1.0.0, so what it finds on yours will still be new to me. Please [tell me](#feedback).
 
-**Version 1.3.0.** What changed in each version is on the [Releases](../../releases) page and in `RELEASE_NOTES.md` inside the download.
+**Version 1.3.1.** What changed in each version is on the [Releases](../../releases) page and in `RELEASE_NOTES.md` inside the download.
 
 It is free and it stays free. If it helps you, you can [support it](#support); nothing is unlocked by that. Questions, results and quick help: the [InputLab Discord](https://discord.gg/3kEktvD4zm), which is for AgentTweaker too.
 

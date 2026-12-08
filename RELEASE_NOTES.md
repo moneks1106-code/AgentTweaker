@@ -1,23 +1,89 @@
-# AgentTweaker v1.3.0 — updates from inside the app, every recommended step in one list, and a safety fix for Power
+# AgentTweaker v1.3.1 — fixes from a code review, and honest words about what a recording shows
 
-**AgentTweaker is a free Windows tool that shows how your PC is built and helps you tune it. 1.3.0 updates itself:
-when a new version is out, AgentTweaker says so when its window opens, and one click on Update now downloads it,
-checks it and installs it. You need the zip one last time, for 1.3.0 itself. Versions 1.2.5 to 1.2.7 were not
-published on their own: everything they changed is in this download and listed below. Version 1.2.7 put every step
-AgentTweaker recommends into one list on Home: a ring counts how many are done on your PC, and each step has a
-button that takes you to it. The PC check has a new row for the age of your network driver, no longer says a
-graphics card shares its core with its own PCIe root port, and the banner that asks for a restart can restart
-Windows for you. Version 1.2.6 was a safety fix for Power. A power plan that holds interrupt steering
-mode "Default" together with a target load of 0 stopped
-Windows with a blue screen the moment it was put to use, and again at every start. Windows offers both values, so
-AgentTweaker accepted them. It no longer writes a target load of 0, does not set the mode to "Default" in a plan
-whose target load is 0, and does not put a plan to use that holds both. Version 1.2.5 let an every-start rule be
-changed where it is listed, picked several processes at once and put a device's MSI mode in sight; version 1.2.4
-made the helper keep a rule's priority, showed the
-helper on Home and made a new download ask to be installed; version 1.2.3 made Home's device plan move network
-adapters with RSS and ended the restarts between Optimizer tests; versions 1.2.1 and 1.2.2 fixed the plan for games
-that load every core or hardly any; everything 1.2.0 added (the three guided steps on Home, Gaming Power, Share my
-setup) is listed below. As before, you see and confirm every change, and every change can be undone.**
+**AgentTweaker is a free Windows tool that shows how your PC is built and helps you tune it. 1.3.1 is a bugfix update
+and the first one you get from inside the app: when 1.3.0 opens, it offers it with Update now. It fixes what a code
+review of 1.3.0 found: places where AgentTweaker could call a change undone that was not, measure the wrong thing, or
+say more than it measured. The recording on Home now says what it measured, the load of each core while your game was
+in front, and how much of it was the game's own. Everything 1.3.0 and the versions before it brought is listed below.
+As before, you see and confirm every change, and every change can be undone.**
+
+## Changed in 1.3.1
+
+- **The version is in the title.** The title bar and the top of the sidebar say which version runs ("AgentTweaker
+  1.3.1"); the build time is in the tooltip, as on the line at the bottom left.
+- **Home, "Record while gaming": it says what was measured.** The recording measures the load of the whole PC on each
+  core, and apart from it which program was in front. It used to say "r5apex loaded core 2 the most", but a video
+  encoder or a browser running beside the game loads cores too. It now says "While r5apex was in front, core 2 was
+  loaded the most", the table's column is called **Load**, and the device plan and **Share my setup** use the same
+  words.
+- **Home: the game's own share of the processor.** New under the first line: how much of the busy processor time the
+  game itself used ("r5apex itself used about 48 % …"). It puts the load in proportion; which program loaded a single
+  core is still not measured. When Windows does not hand out the game's processor time, as games with anti-cheat may
+  refuse, or when Windows did not report the load of every processor, the line says the share is unknown, and the
+  recording works as before.
+
+## Fixed in 1.3.1
+
+- **Recovery: "Undo all changes" could call a change undone that was not.** When the file with the original values
+  could not be read and its older copy was used, a change made after that copy stayed on the PC but left the list of
+  current changes. Now only a change whose every setting was written back counts as undone.
+- **Recovery: two interrupted operations could block each other for good.** When AgentTweaker was ended while it
+  repaired an interrupted change, the change and its repair each blocked the other, and with them every other change.
+  Repairing the change now settles both, and the repair alone says which one to resolve instead.
+- **Home: a device plan that only set a network adapter's RSS processors kept no undo button.** The change was in
+  place and could be undone on Recovery, but Home forgot the plan. Any setting the plan wrote now counts.
+- **USB Map: a change for a Bluetooth adapter could include a paired device.** On a Bluetooth adapter without an
+  interface in between, a paired gamepad counted as part of the adapter, and its power options went into the change.
+- **Network: "Compare cores in the Optimizer" opens the adapter the check was about,** not the one picked since.
+- **Interrupts: restarting one device no longer settles a plan that moved several.** The plan is checked once every
+  device in it was restarted; until then the result names the devices that still need it.
+- **Optimizer: a paused test could measure the wrong setting.** A test that was undone on the Recovery page while it
+  was paused measured the original value for the option. Before every measurement the values are now read from Windows
+  again.
+- **Optimizer: after a crash right after a test wrote its first option, "Abort and restore…" said nothing had been
+  written** and left the option in place. It now looks into the undo history for the test's own changes before it
+  calls a test untouched, and puts the original value back.
+- **Optimizer: an undo on the Recovery page that waits for its device restart is not taken as in effect.** A test
+  undone there while paused no longer measures "the original" on a device that still runs the option, and it does not
+  write the original values a second time.
+- **Optimizer: Resume after Refresh continues a paused queue of tests** instead of calling its own test "another
+  test".
+- **Optimizer: no "Restart Windows" when the test's progress could not be saved.** It says "Don't restart Windows yet"
+  instead, because after the restart the test would not know where it stands.
+- **Optimizer: "Discard" on a test that never changed anything writes nothing.** It used to offer to write back a
+  value you had changed yourself since.
+- **Optimizer: the network test stays on the adapter it tests.** With cable and Wi-Fi both connected, a run right after
+  the cable adapter restarted could ping the router through Wi-Fi. It now waits until Windows sends the pings through
+  the adapter under test, and a run during which the route moved is not counted.
+- **Benchmark, PresentMon import:** recordings of different length are compared without the values that grow with the
+  length (frame count, slowest frame); a file needs 100 real frames, not 100 rows; and files that measured different
+  things (time between presents, PresentMon's frame time) are not compared. One import keeps one of them: the one
+  most files measured; a file of the other is listed as not counted, with the reason.
+- **Benchmark:** a change from zero (no stutter before, one after) no longer claims a 95% interval it does not have; it
+  names the difference itself. A value one side has none of (the slowest 1% needs 200 frames) says "no value" there,
+  not 0.
+- **Home, the check after the restart:** when two sound controllers share a driver, interrupts on the new core are no
+  longer taken as proof for one of them; it says **Unclear**.
+- **CPU Affinity:** a rule you deleted is no longer applied again by a check that was still running; saving a rule no
+  longer raises a background process that runs below Normal. **Undo** stays when Windows took the new cores but could
+  not read them back, and it never writes into a later run of the program that got the same process id.
+- **Power:** a restore uses the plan and the backup you clicked, even when you pick another one while it reads; a
+  backup of a plan that gave no settings is not saved; **Review change…** waits until the newly picked plan is read, so
+  a draft for one plan is never offered for another.
+- **Benchmark report:** a measurement whose trace lost events says so in the exported report too, as on the page.
+- **Update:** a copy started from another folder no longer offers to replace a newer version in C:\Program Files, and
+  **Stop** during the last check really stops. An update that ended half-way (PC switched off at the wrong moment)
+  could leave C:\Program Files\AgentTweaker empty; the next start with administrator rights puts the version that was
+  installed before back.
+- **Share my setup:** background recording is read from "Record what happened", not from "recording allowed"; with an
+  unreadable entry in the undo history the report says the changes are not known for certain instead of "none"; the
+  picture says "Not checked" for a PC check that could read nothing, not "Nothing to change".
+- **Overlays:** a Vulkan extra that could not be read, or a list of them that could not be read, gives "Partly read",
+  not "All off".
+- **Smaller things:** GPU Affinity no longer shows one card's "no interrupts" answer on another card; Interrupts moves
+  the selection to a shown row when you go back to the filtered table; System's table shows a driver's date as its
+  card does, not the day before west of UTC; a link to a tab of System (Home's "Open") no longer jumps back when you
+  picked another tab while the page read.
 
 ## New in 1.3.0
 
@@ -383,6 +449,13 @@ smoother with that, I cannot tell you from one evening.
 One PC: AMD Ryzen 7 9800X3D, NVIDIA GeForce RTX 5070, Killer E3100G 2.5 GbE, four AMD USB controllers, Windows 11 Pro
 25H2, always with administrator rights.
 
+- New in 1.3.1: every fix above runs in automated tests, and all 3,754 tests passed on my PC before the build, with Apex
+  closed, the tests that start real Windows event traces among them. Not done by hand yet: a recording with Apex
+  Legends while EA Javelin runs (whether the game's share of the processor shows or says unknown), and the update from
+  an installed 1.3.0 with **Update now** in the app, which is the first real run of the updater. If that update fails,
+  the version you have stays installed, and the zip from this page works as before. The helper of the automatic CPU
+  rules is part of the update: its fix takes effect once 1.3.1 is installed.
+
 - Done there for real, with the test builds before 1.0.0: plugged-in values of the active power plan changed and put
   back, **Keep awake** for 13 USB device entries, the interrupt core of 8 devices, in-place restarts of the graphics
   card and the network card. The CPU Affinity helper started by itself after each of 4 Windows starts, as the Windows
@@ -488,13 +561,13 @@ The full list is in the README on GitHub (**Tested hardware**, **Known limitatio
 - Automatic CPU rules set up one Task Scheduler task. It starts a small helper with full rights, as the Windows system
   account, whenever someone signs in, and applies your rules to matching programs of every account. Removing the last
   rule removes the task.
-- From 1.2.3 or any earlier version, or a test build: close AgentTweaker, unpack the new zip, start its
-  `AgentTweaker.exe` and click **Update now** in the window that opens. Your rules and your undo information are
-  kept.
+- From 1.3.0: AgentTweaker offers 1.3.1 when its window opens; click **Update now**. From 1.2.7 or any earlier version,
+  or a test build: close AgentTweaker, unpack the new zip, start its `AgentTweaker.exe` and click **Update now** in the
+  window that opens. Your rules and your undo information are kept.
 
 ## Verify the download
 
 - The zip's **SHA-256** is on the release page. Check it in PowerShell:
-  `Get-FileHash .\AgentTweaker-v1.3.0-win-x64.zip -Algorithm SHA256`
+  `Get-FileHash .\AgentTweaker-v1.3.1-win-x64.zip -Algorithm SHA256`
 - `BUILD-INFO.txt` names the version, the build time, the source fingerprint, the .NET SDK, the bundled .NET
   runtime and the obfuscation tool, and whether the unit tests passed.
